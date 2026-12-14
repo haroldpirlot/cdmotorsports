@@ -188,15 +188,21 @@
   gap: 26px;
   padding: 0 34px 10px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
   cursor: grab;
   scrollbar-width: none;
 }
 .rtrack::-webkit-scrollbar { display: none; }
-.rtrack.drag { cursor: grabbing; }
+.rtrack.drag {
+  cursor: grabbing;
+  scroll-behavior: auto;
+  user-select: none;
+}
+.rtrack.drag img { pointer-events: none; }
 .rcard {
   flex: 0 0 clamp(280px, 34vw, 440px);
-  scroll-snap-align: start;
 }
 .rcard .ph {
   position: relative;

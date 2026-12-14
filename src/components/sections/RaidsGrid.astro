@@ -56,30 +56,59 @@ const fmtPrice = (n: number) => n.toLocaleString(fmtLocale) + ' €';
 <script>
   const rt = document.getElementById('rtrack');
   if (rt) {
-    let down = false, sx = 0, sl = 0, moved = false;
+    let down = false, sx = 0, sl = 0, moved = false, pid = -1;
+
+    // Only drag with mouse — touch and pen use native scroll with momentum.
     rt.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (e.button !== 0) return;
       down = true; moved = false;
+      sx = e.pageX; sl = rt.scrollLeft; pid = e.pointerId;
       rt.classList.add('drag');
-      sx = e.pageX; sl = rt.scrollLeft;
+      try { rt.setPointerCapture(e.pointerId); } catch {}
     });
-    addEventListener('pointerup', () => {
+    const endDrag = () => {
+      if (!down) return;
       down = false;
       rt.classList.remove('drag');
+      try { if (pid !== -1) rt.releasePointerCapture(pid); } catch {}
+      pid = -1;
+    };
+    rt.addEventListener('pointermove', (e) => {
+      if (!down || e.pointerId !== pid) return;
+      const dx = e.pageX - sx;
+      if (!moved && Math.abs(dx) > 6) moved = true;
+      rt.scrollLeft = sl - dx * 1.4;
+      e.preventDefault();
     });
-    addEventListener('pointermove', (e) => {
-      if (!down) return;
-      if (Math.abs(e.pageX - sx) > 6) moved = true;
-      rt.scrollLeft = sl - (e.pageX - sx) * 1.4;
-    });
+    rt.addEventListener('pointerup', endDrag);
+    rt.addEventListener('pointercancel', endDrag);
+    rt.addEventListener('lostpointercapture', endDrag);
+
+    // Prevent the browser's default image/link drag ghost during a mouse drag.
+    rt.addEventListener('dragstart', (e) => e.preventDefault());
+
+    // Trackpad / wheel — translate vertical wheel into horizontal scroll.
     rt.addEventListener('wheel', (e) => {
       if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
         rt.scrollLeft += e.deltaY;
         e.preventDefault();
       }
     }, { passive: false });
+
+    // Arrow-key navigation when a card is focused.
+    rt.addEventListener('keydown', (e) => {
+      const step = Math.round(rt.clientWidth * 0.8);
+      if (e.key === 'ArrowRight') { rt.scrollBy({ left: step, behavior: 'smooth' }); e.preventDefault(); }
+      else if (e.key === 'ArrowLeft') { rt.scrollBy({ left: -step, behavior: 'smooth' }); e.preventDefault(); }
+    });
+
+    // Whole-card click → go to raid page, but swallow the click that follows a drag.
     document.querySelectorAll<HTMLElement>('.rcard').forEach((c) => {
       c.addEventListener('click', (e) => {
-        if (moved) { e.preventDefault(); return; }
+        if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; return; }
+        const target = e.target as HTMLElement | null;
+        if (target && target.closest('a')) return;
         const a = c.querySelector<HTMLAnchorElement>('.rlink');
         if (a) location.href = a.getAttribute('href')!;
       });
