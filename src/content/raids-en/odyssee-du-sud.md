@@ -5,6 +5,8 @@ itin: "Agadir → Ouarzazate (through the south)"
 days: 7
 level: Advanced
 pricePerPerson: 2600
+arrivalAirport: "Agadir–Al Massira"
+returnAirport: Ouarzazate
 hero: /img/raid_dune.jpg
 map: /img/raids/odyssee-du-sud.png
 gallery:

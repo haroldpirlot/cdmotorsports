@@ -5,6 +5,8 @@ itin: "Ouarzazate → Ouarzazate"
 days: 3
 level: Advanced
 pricePerPerson: 1500
+arrivalAirport: Ouarzazate
+returnAirport: Ouarzazate
 hero: /img/band.jpg
 map: /img/raids/escapade-draa.png
 gallery:

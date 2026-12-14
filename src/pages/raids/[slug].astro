@@ -105,6 +105,8 @@ const touristTripJsonLd = {
     totalKm={totalKm}
     pricePerPerson={raid.data.pricePerPerson}
     status={raid.data.status}
+    arrivalAirport={raid.data.arrivalAirport}
+    returnAirport={raid.data.returnAirport}
     lang={lang}
   />
   <RaidIntro totalKm={totalKm} highlights={raid.data.highlights} lang={lang}>
@@ -137,7 +139,12 @@ const touristTripJsonLd = {
   )}
 
   {raid.data.status !== 'coming-soon' && (
-    <RaidItinerary stages={raid.data.stages} lang={lang} />
+    <RaidItinerary
+      stages={raid.data.stages}
+      arrivalAirport={raid.data.arrivalAirport}
+      returnAirport={raid.data.returnAirport}
+      lang={lang}
+    />
   )}
   <IncludedExcluded lang={lang} />
   {raid.data.status !== 'coming-soon' && (

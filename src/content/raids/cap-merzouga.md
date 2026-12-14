@@ -5,6 +5,8 @@ itin: "Ouarzazate → Ouarzazate (par Merzouga)"
 days: 6
 level: Confirmé
 pricePerPerson: 2300
+arrivalAirport: Ouarzazate
+returnAirport: Ouarzazate
 hero: /img/pin.jpg
 map: /img/raids/cap-merzouga.png
 gallery:

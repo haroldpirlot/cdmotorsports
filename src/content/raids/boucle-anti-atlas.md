@@ -5,6 +5,8 @@ itin: "Ouarzazate → Ouarzazate"
 days: 5
 level: Intermédiaire
 pricePerPerson: 2200
+arrivalAirport: Ouarzazate
+returnAirport: Ouarzazate
 hero: /img/raid_mont.jpg
 map: /img/raids/boucle-anti-atlas.png
 gallery:

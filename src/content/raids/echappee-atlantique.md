@@ -5,6 +5,8 @@ itin: "Agadir → Agadir"
 days: 3
 level: Intermédiaire
 pricePerPerson: 1500
+arrivalAirport: "Agadir–Al Massira"
+returnAirport: "Agadir–Al Massira"
 hero: /img/gallery/gallery-01.jpg
 map: /img/raids/echappee-atlantique.png
 gallery:

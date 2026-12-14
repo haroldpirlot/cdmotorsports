@@ -5,6 +5,8 @@ itin: "Agadir → Marrakech"
 days: 6
 level: Advanced
 pricePerPerson: 2300
+arrivalAirport: "Agadir–Al Massira"
+returnAirport: Marrakech
 hero: /img/raid_cote.jpg
 map: /img/raids/ocean-atlas.png
 gallery:

@@ -51,6 +51,8 @@ collections:
       - { label: "Niveau",     name: level, widget: select,  options: [Découverte, Intermédiaire, Confirmé] }
       - { label: "Statut",     name: status, widget: select, options: [live, coming-soon], default: live, hint: "coming-soon = raid en développement, sans prix ni tracé" }
       - { label: "Prix par personne (€)", name: pricePerPerson, widget: number, value_type: int, min: 0, required: false, hint: "Laissez vide pour un raid en développement" }
+      - { label: "Aéroport d'arrivée", name: arrivalAirport, widget: string, required: false, hint: "ex. Agadir–Al Massira — affiché dans l'en-tête et dans le Jour 0 de l'itinéraire" }
+      - { label: "Aéroport de retour", name: returnAirport, widget: string, required: false, hint: "ex. Ouarzazate — affiché dans l'en-tête et dans le jour de transfert retour" }
       - { label: "Photo hero",       name: hero, widget: image }
       - { label: "Carte itinéraire", name: map,  widget: image }
       - label: "Galerie (6 photos)"
@@ -93,6 +95,8 @@ collections:
       - { label: "Level",         name: level, widget: select,  options: [Discovery, Intermediate, Advanced] }
       - { label: "Status",        name: status, widget: select, options: [live, coming-soon], default: live, hint: "coming-soon = raid in development, no price or track" }
       - { label: "Price per person (€)", name: pricePerPerson, widget: number, value_type: int, min: 0, required: false, hint: "Leave empty for a raid in development" }
+      - { label: "Arrival airport", name: arrivalAirport, widget: string, required: false, hint: "e.g. Agadir–Al Massira — shown in the raid header and on Day 0 of the itinerary" }
+      - { label: "Return airport",  name: returnAirport,  widget: string, required: false, hint: "e.g. Ouarzazate — shown in the raid header and on the return transfer day" }
       - { label: "Hero photo",       name: hero, widget: image }
       - { label: "Route map",        name: map,  widget: image }
       - label: "Gallery (6 photos)"

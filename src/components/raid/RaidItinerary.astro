@@ -10,11 +10,12 @@ interface Stage {
 interface Props {
   stages: Stage[];
   lang?: Lang;
+  arrivalAirport?: string;
+  returnAirport?: string;
 }
-const { stages, lang = 'fr' } = Astro.props;
+const { stages, lang = 'fr', arrivalAirport, returnAirport } = Astro.props;
 const T = t(lang);
-const dayLabel = T.raid.itinerary.dayLabel;
-const lodgingLabel = T.raid.itinerary.lodgingLabel;
+const I = T.raid.itinerary;
 const trailingNote = lang === 'en'
   ? 'Terrain and exact lodging confirmed with CDM Motorsport.'
   : 'Terrains et hébergements précis à détailler avec CDM Motorsport.';
@@ -22,25 +23,53 @@ const trailingNote = lang === 'en'
 <section class="iti pad">
   <div class="wrap">
     <div class="reveal" style="margin-bottom:24px">
-      <div class="eyebrow" style="margin-bottom:16px">{T.raid.itinerary.eyebrow}</div>
-      <div class="big">{T.raid.itinerary.titleStart}<em>{T.raid.itinerary.titleEm}</em></div>
+      <div class="eyebrow" style="margin-bottom:16px">{I.eyebrow}</div>
+      <div class="big">{I.titleStart}<em>{I.titleEm}</em></div>
     </div>
     <div class="reveal">
+      {arrivalAirport && (
+        <div class="day day-transfer">
+          <div class="d">{I.day0Label}</div>
+          <div>
+            <h3>{I.arrivalTitle} — {arrivalAirport}</h3>
+            <p class="transfer-text">{I.arrivalText(arrivalAirport)}</p>
+          </div>
+        </div>
+      )}
       {stages.map((s, i) => (
         <div class="day">
-          <div class="d">{dayLabel(i + 1)}</div>
+          <div class="d">{I.dayLabel(i + 1)}</div>
           <div>
             <h3>{s.from} → {s.to}</h3>
             <div class="meta">
               <span><b>{s.km} km</b></span>
-              <span>{lodgingLabel} <b>{s.lodging}</b></span>
+              <span>{I.lodgingLabel} <b>{s.lodging}</b></span>
             </div>
           </div>
         </div>
       ))}
+      {returnAirport && (
+        <div class="day day-transfer">
+          <div class="d">{I.returnLabel}</div>
+          <div>
+            <h3>{I.returnTitle(returnAirport)}</h3>
+          </div>
+        </div>
+      )}
     </div>
     <p class="reveal" style="margin-top:16px;color:#8c8375;font-size:13px;font-style:italic">
       {trailingNote}
     </p>
   </div>
 </section>
+
+<style>
+  .day-transfer .transfer-text {
+    color: #5f574b;
+    margin-top: 4px;
+    max-width: 640px;
+  }
+  .day-transfer h3 {
+    color: var(--ink);
+  }
+</style>

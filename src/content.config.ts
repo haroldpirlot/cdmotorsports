@@ -13,6 +13,8 @@ const raidSchema = z.object({
   level: z.string(),
   pricePerPerson: z.number().int().min(0).optional(),
   status: z.enum(['live', 'coming-soon']).default('live'),
+  arrivalAirport: z.string().optional(),
+  returnAirport: z.string().optional(),
   hero: z.string(),
   map: z.string(),
   gallery: z.array(z.string()).min(1),
